@@ -8,7 +8,11 @@
 	/** How far from the pointer the bulge reaches. */
 	const REACH = 130;
 	/** Radius multiplier for the dot right under the pointer. */
-	const MAX_SCALE = 3.4;
+	const MAX_SCALE = 2.6;
+	/** Dot opacity at rest: a faint texture, not a pattern. */
+	const REST_ALPHA = 0.12;
+	/** Extra opacity right under the pointer, so the bulge reads as a soft hint. */
+	const HOVER_ALPHA = 0.22;
 	/** How far dots are pushed outward at the bulge's strongest point. */
 	const PUSH = 7;
 
@@ -63,7 +67,7 @@
 					let px = gx;
 					let py = gy;
 					let r = BASE_RADIUS;
-					let alpha = 0.32;
+					let alpha = REST_ALPHA;
 
 					if (strength > 0.001) {
 						const dx = gx - x;
@@ -73,7 +77,7 @@
 							const t = 1 - dist / REACH;
 							const ease = t * t * (3 - 2 * t) * strength; // smoothstep
 							r = BASE_RADIUS * (1 + (MAX_SCALE - 1) * ease);
-							alpha = 0.32 + 0.45 * ease;
+							alpha = REST_ALPHA + HOVER_ALPHA * ease;
 							// Push outward like a lens; strongest midway out so the
 							// centre dot stays put and the edge blends into the grid.
 							if (dist > 0.01) {
