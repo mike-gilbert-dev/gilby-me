@@ -3,6 +3,7 @@
 	import { site, socials } from '$lib/data/site';
 	import Eyebrow from './Eyebrow.svelte';
 	import SocialIcon from './SocialIcon.svelte';
+	import ContactForm from './ContactForm.svelte';
 </script>
 
 <section class="contact" id="contact">
@@ -15,9 +16,15 @@
 			Let's build<br /><span class="accent-word">something.</span>
 		</h2>
 
-		<!-- TODO: contact form goes here. There is deliberately no email
-		     address on the site in the meantime — reach-outs go via the
-		     social links below. -->
+		<div class="contact-grid">
+			<p class="contact-lede reveal" use:reveal>
+				Have a project in mind, a role to talk about, or just want to say hello? Send a note and it
+				comes straight to my inbox. I'll reply by email.
+			</p>
+			<div class="reveal" use:reveal>
+				<ContactForm />
+			</div>
+		</div>
 
 		<footer class="site-foot">
 			<div class="foot-brand">&copy; {new Date().getFullYear()} {site.wordmark}</div>
@@ -56,6 +63,26 @@
 	}
 	.contact-title .accent-word {
 		color: var(--brand);
+	}
+
+	.contact-grid {
+		margin-top: 2.5rem;
+		display: grid;
+		gap: 2rem;
+		align-items: start;
+	}
+	@media (min-width: 900px) {
+		.contact-grid {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+			gap: 4rem;
+		}
+	}
+	.contact-lede {
+		max-width: 40ch;
+		color: var(--muted-foreground);
+		font-size: 1.125rem;
+		line-height: 1.6;
+		text-wrap: pretty;
 	}
 
 	.site-foot {
