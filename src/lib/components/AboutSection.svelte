@@ -28,7 +28,7 @@
 					things he's curious about is half the point.
 				</p>
 
-				<a class="btn resume-cta" href={asset(resume.file)} target="_blank" rel="noopener">
+				<a class="btn btn-lg resume-cta" href={asset(resume.file)} target="_blank" rel="noopener">
 					View Resume ↗
 				</a>
 			</div>
@@ -40,7 +40,7 @@
 							<span class="col-label">{group.label}</span>
 							<span class="col-items">
 								{#each group.items as item (item)}
-									<span>{item}</span>
+									<span class="badge badge-secondary">{item}</span>
 								{/each}
 							</span>
 						</div>
@@ -48,9 +48,20 @@
 				</div>
 
 				<div class="about-location">
-					<svg class="crosshair" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-						<circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1" />
-						<path d="M12 1v6M12 17v6M1 12h6M17 12h6" stroke="currentColor" stroke-width="1" />
+					<svg
+						class="pin"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path
+							d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+						/>
+						<circle cx="12" cy="10" r="3" />
 					</svg>
 					<span>{site.location}</span>
 				</div>
@@ -63,79 +74,95 @@
 	.about-grid {
 		display: grid;
 		grid-template-columns: 1.3fr 1fr;
-		gap: clamp(30px, 5vw, 70px);
+		gap: 3rem;
+	}
+	@media (min-width: 1024px) {
+		.about-grid {
+			gap: 4rem;
+		}
 	}
 
 	.about-lede {
-		font-family: var(--font-display);
+		font-size: 1.5rem;
+		line-height: 2rem;
 		font-weight: 600;
-		text-transform: uppercase;
-		font-size: clamp(1.6rem, 3.2vw, 2.5rem);
-		line-height: 1.08;
-		letter-spacing: -0.005em;
+		letter-spacing: -0.025em;
+		max-width: 28ch;
+	}
+	@media (min-width: 768px) {
+		.about-lede {
+			font-size: 1.875rem;
+			line-height: 2.25rem;
+		}
 	}
 	.about-lede .accent-word {
-		color: var(--color-accent);
+		color: var(--brand);
 	}
 
+	/* shadcn typography p: leading-7, mt-6. */
 	.about-copy {
-		margin-top: 22px;
-		color: var(--color-ink-70);
-		max-width: 52ch;
-		font-size: 1.02rem;
+		margin-top: 1.5rem;
+		color: var(--muted-foreground);
+		max-width: 60ch;
+		line-height: 1.75rem;
 	}
 	.about-copy + .about-copy {
-		margin-top: 14px;
+		margin-top: 1rem;
 	}
 
 	.resume-cta {
-		margin-top: 30px;
+		margin-top: 2rem;
 	}
 
 	.skills-table {
-		border-top: 1px solid var(--color-line);
-		margin-top: 8px;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-xl);
+		overflow: hidden;
 	}
 	.skills-row {
 		display: grid;
 		grid-template-columns: 110px 1fr;
-		gap: 16px;
-		padding-block: 14px;
-		border-bottom: 1px solid var(--color-line);
+		gap: 1rem;
+		padding: 1rem;
+		border-bottom: 1px solid var(--border);
+		align-items: baseline;
+	}
+	.skills-row:last-child {
+		border-bottom: none;
 	}
 	.col-label {
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--color-accent);
+		font-size: 0.875rem;
+		font-weight: 500;
 	}
 	.col-items {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 8px 18px;
-		font-size: 0.92rem;
-		color: var(--color-ink-70);
+		gap: 0.5rem;
 	}
 
 	.about-location {
-		margin-top: 30px;
+		margin-top: 1.5rem;
 		display: flex;
 		align-items: center;
-		gap: 14px;
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		color: var(--color-ink-45);
+		gap: 0.5rem;
+		font-size: 0.875rem;
+		color: var(--muted-foreground);
 	}
-	.crosshair {
-		width: 20px;
-		height: 20px;
+	.pin {
+		width: 1rem;
+		height: 1rem;
 		flex: none;
 	}
 
 	@media (max-width: 980px) {
 		.about-grid {
 			grid-template-columns: 1fr;
+		}
+	}
+	@media (max-width: 480px) {
+		.skills-row {
+			grid-template-columns: 1fr;
+			gap: 0.5rem;
 		}
 	}
 </style>

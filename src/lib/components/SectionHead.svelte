@@ -6,14 +6,13 @@
 		/** Title snippet so sections can place the accent word and line breaks. */
 		title?: import('svelte').Snippet;
 		note?: string;
-		tone?: 'light' | 'dark';
 	};
-	let { eyebrow, title, note, tone = 'light' }: Props = $props();
+	let { eyebrow, title, note }: Props = $props();
 </script>
 
-<div class="section-head" class:dark={tone === 'dark'}>
-	<div>
-		<Eyebrow {tone}>{eyebrow}</Eyebrow>
+<div class="section-head">
+	<div class="head-main">
+		<Eyebrow>{eyebrow}</Eyebrow>
 		{#if title}
 			<h2 class="section-title">{@render title()}</h2>
 		{/if}
@@ -28,34 +27,48 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: flex-end;
-		gap: 30px;
-		margin-bottom: clamp(40px, 6vw, 72px);
+		gap: 1.5rem;
+		margin-bottom: 2.5rem;
 		flex-wrap: wrap;
 	}
 
+	.head-main {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.75rem;
+	}
+
+	/* shadcn typography h2. */
 	.section-title {
-		margin-top: 14px;
-		font-family: var(--font-display);
-		font-weight: 800;
-		text-transform: uppercase;
-		line-height: 1;
-		font-size: clamp(2.2rem, 5.6vw, 4.4rem);
-		letter-spacing: -0.02em;
+		font-size: 1.875rem;
+		line-height: 2.25rem;
+		font-weight: 600;
+		letter-spacing: -0.025em;
+	}
+	@media (min-width: 768px) {
+		.section-title {
+			font-size: 2.25rem;
+			line-height: 2.5rem;
+		}
 	}
 
 	.section-note {
-		max-width: 34ch;
-		color: var(--color-ink-70);
-		font-size: 1rem;
+		max-width: 42ch;
+		color: var(--muted-foreground);
+		font-size: 0.875rem;
+		line-height: 1.5rem;
 		text-wrap: balance;
 	}
-	.section-head.dark .section-note {
-		color: rgba(243, 238, 226, 0.62);
+	@media (min-width: 768px) {
+		.section-note {
+			font-size: 1rem;
+		}
 	}
 
 	/* Accent words are passed in by the parent via the title snippet. */
 	.section-title :global(.accent-word) {
-		color: var(--color-accent);
+		color: var(--brand);
 	}
 
 	@media (max-width: 640px) {

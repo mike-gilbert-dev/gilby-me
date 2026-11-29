@@ -80,11 +80,10 @@
 	}
 
 	.cursor span {
-		font-family: var(--font-mono);
-		font-size: 0.64rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		color: var(--color-ink);
+		font-size: 0.75rem;
+		font-weight: 500;
+		/* Fixed, not themed: it always sits on the white circle. */
+		color: #000;
 		opacity: 0;
 		transition: opacity 0.18s ease;
 		white-space: nowrap;

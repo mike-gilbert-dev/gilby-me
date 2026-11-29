@@ -19,9 +19,9 @@
 	.gallery-item {
 		position: relative;
 		overflow: hidden;
-		border-radius: 5px;
-		background: var(--color-paper);
-		border: 1px solid var(--color-line);
+		border-radius: var(--radius-lg);
+		background: var(--muted);
+		border: 1px solid var(--border);
 		cursor: pointer;
 		aspect-ratio: 1;
 		padding: 0;
@@ -34,11 +34,11 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: transform 0.7s var(--ease-out-soft);
+		transition: transform 0.5s var(--ease-out-soft);
 	}
 	.gallery-item:hover img,
 	.gallery-item:focus-visible img {
-		transform: scale(1.06);
+		transform: scale(1.04);
 	}
 
 	.info {
@@ -46,32 +46,31 @@
 		left: 0;
 		right: 0;
 		bottom: 0;
-		padding: 14px 16px;
-		background: linear-gradient(0deg, rgba(15, 13, 9, 0.86), transparent);
+		padding: 0.75rem;
+		background: linear-gradient(0deg, rgb(0 0 0 / 0.75), transparent);
 		color: #fff;
-		transform: translateY(100%);
-		transition: transform 0.4s var(--ease-out-soft);
+		opacity: 0;
+		transform: translateY(0.5rem);
+		transition:
+			opacity 0.2s ease,
+			transform 0.2s ease;
 	}
 	.gallery-item:hover .info,
 	.gallery-item:focus-visible .info {
+		opacity: 1;
 		transform: translateY(0);
 	}
 
 	.info .name {
 		display: block;
-		font-family: var(--font-display);
-		font-weight: 700;
-		text-transform: uppercase;
-		font-size: 1rem;
-		line-height: 1;
+		font-size: 0.875rem;
+		font-weight: 500;
+		line-height: 1.25rem;
 	}
 	.info .cat {
-		font-family: var(--font-mono);
-		font-size: 0.62rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--color-accent-soft);
-		margin-top: 4px;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		color: rgb(255 255 255 / 0.7);
 		display: block;
 	}
 

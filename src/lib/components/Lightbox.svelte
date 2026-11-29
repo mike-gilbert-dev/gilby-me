@@ -101,7 +101,17 @@
 	>
 		<div class="panel-head">
 			<span class="counter">{String(index + 1).padStart(2, '0')} / {pieces.length}</span>
-			<button class="close" onclick={onClose}>Close ✕</button>
+			<button class="close" onclick={onClose} aria-label="Close">
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg
+				>
+			</button>
 		</div>
 
 		<!-- Shows the high-res variant when one exists. Auto sizing means the
@@ -118,8 +128,32 @@
 
 			{#if multiple}
 				<div class="nav">
-					<button onclick={() => go(-1)} aria-label="Previous piece">←</button>
-					<button onclick={() => go(1)} aria-label="Next piece">→</button>
+					<button
+						class="btn btn-outline btn-icon"
+						onclick={() => go(-1)}
+						aria-label="Previous piece"
+					>
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg
+						>
+					</button>
+					<button class="btn btn-outline btn-icon" onclick={() => go(1)} aria-label="Next piece">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg
+						>
+					</button>
 				</div>
 			{/if}
 		</div>
@@ -127,74 +161,77 @@
 </div>
 
 <style>
+	/* shadcn Dialog: black/50 overlay, bordered background panel. */
 	.backdrop {
 		position: fixed;
 		inset: 0;
-		/* Below the custom cursor (999) and grain (998). */
+		/* Below the custom cursor (999). */
 		z-index: 900;
-		background: rgba(15, 13, 9, 0.84);
-		backdrop-filter: blur(6px);
+		background: rgb(0 0 0 / 0.5);
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: clamp(16px, 4vw, 48px);
+		padding: 1rem;
 		overflow: auto;
 	}
 	.backdrop.animate {
-		animation: fade 0.24s ease both;
+		animation: fade 0.2s ease both;
 	}
 
 	.panel {
-		background: var(--color-paper);
-		border: 1px solid var(--color-line);
-		border-radius: 6px;
-		padding: clamp(14px, 2vw, 20px);
+		background: var(--background);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		box-shadow:
+			0 10px 15px -3px rgb(0 0 0 / 0.1),
+			0 4px 6px -4px rgb(0 0 0 / 0.1);
+		padding: 1.5rem;
 		max-width: min(100%, 880px);
 		display: flex;
 		flex-direction: column;
-		gap: 14px;
+		gap: 1rem;
 	}
 	.panel:focus {
 		outline: none;
 	}
 	.backdrop.animate .panel {
-		animation: rise 0.28s var(--ease-out-soft) both;
+		animation: zoom 0.2s ease both;
 	}
 
 	.panel-head {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 16px;
+		gap: 1rem;
 	}
 
 	.counter {
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		letter-spacing: 0.14em;
-		color: var(--color-ink-45);
+		font-size: 0.875rem;
+		color: var(--muted-foreground);
+		font-variant-numeric: tabular-nums;
 	}
 
 	.close {
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--color-ink-70);
-		transition: color 0.2s ease;
+		border-radius: var(--radius-sm);
+		opacity: 0.7;
+		transition: opacity 0.15s ease;
+		display: flex;
 	}
 	.close:hover {
-		color: var(--color-accent);
+		opacity: 1;
+	}
+	.close svg {
+		width: 1rem;
+		height: 1rem;
 	}
 
 	.plate {
-		background: var(--color-canvas);
-		border: 1px solid var(--color-line);
-		border-radius: 4px;
+		background: var(--muted);
+		border-radius: var(--radius-md);
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: clamp(12px, 3vw, 28px);
+		padding: clamp(0.75rem, 3vw, 1.5rem);
 	}
 
 	/* No upscaling: renders at intrinsic resolution, shrinking only when the
@@ -203,61 +240,40 @@
 		width: auto;
 		height: auto;
 		max-width: 100%;
-		max-height: 74vh;
-		border-radius: 2px;
+		max-height: 72vh;
+		border-radius: var(--radius-sm);
 	}
 
 	.panel-foot {
 		display: flex;
 		align-items: flex-end;
 		justify-content: space-between;
-		gap: 20px;
+		gap: 1.25rem;
 		flex-wrap: wrap;
 	}
 
 	.meta {
 		display: flex;
 		flex-direction: column;
-		gap: 3px;
+		gap: 0.25rem;
 	}
 	.meta .name {
-		font-family: var(--font-display);
-		font-weight: 700;
-		text-transform: uppercase;
-		font-size: 1.15rem;
-		line-height: 1;
+		font-size: 1.125rem;
+		line-height: 1.75rem;
+		font-weight: 600;
 	}
 	.meta .cat {
-		font-family: var(--font-mono);
-		font-size: 0.64rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--color-accent);
+		font-size: 0.875rem;
+		color: var(--muted-foreground);
 	}
 
 	.nav {
 		display: flex;
-		gap: 8px;
+		gap: 0.5rem;
 	}
-	.nav button {
-		width: 34px;
-		height: 34px;
-		border: 1px solid var(--color-line-strong);
-		border-radius: 50%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		font-size: 0.95rem;
-		color: var(--color-ink-70);
-		transition:
-			border-color 0.2s ease,
-			background 0.2s ease,
-			color 0.2s ease;
-	}
-	.nav button:hover {
-		border-color: var(--color-accent);
-		background: var(--color-accent);
-		color: var(--color-accent-ink);
+	.nav svg {
+		width: 1rem;
+		height: 1rem;
 	}
 
 	@keyframes fade {
@@ -268,10 +284,10 @@
 			opacity: 1;
 		}
 	}
-	@keyframes rise {
+	@keyframes zoom {
 		from {
 			opacity: 0;
-			transform: translateY(14px);
+			transform: scale(0.95);
 		}
 		to {
 			opacity: 1;
@@ -284,8 +300,7 @@
 		.panel {
 			animation: none;
 		}
-		.close,
-		.nav button {
+		.close {
 			transition: none;
 		}
 	}

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
 	import { navLinks, resume, type NavId } from '$lib/data/site';
+	import ThemeToggle from './ThemeToggle.svelte';
 
 	let scrolled = $state(false);
 	let menuOpen = $state(false);
@@ -51,17 +52,17 @@
 		<a href="#top" class="brand">
 			<span class="brand-mark">
 				<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-					<circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.4" />
+					<circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="2" />
 					<path
 						d="M13 25V15l7 7 7-7v10"
 						stroke="currentColor"
-						stroke-width="1.6"
+						stroke-width="2.4"
 						stroke-linecap="round"
 						stroke-linejoin="round"
 					/>
 				</svg>
 			</span>
-			<b>MIKE GILBERT</b>
+			<span>Mike Gilbert</span>
 		</a>
 
 		<nav class="primary-links" aria-label="Primary">
@@ -72,26 +73,63 @@
 					aria-current={active === link.id ? 'true' : undefined}>{link.label}</a
 				>
 			{/each}
-			<a class="resume-link" href={asset(resume.file)} target="_blank" rel="noopener">
-				{resume.label} <span aria-hidden="true">↗</span>
-			</a>
 		</nav>
 
 		<div class="nav-right">
+			<a
+				class="btn btn-outline btn-sm resume-link"
+				href={asset(resume.file)}
+				target="_blank"
+				rel="noopener"
+			>
+				{resume.label}
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg
+				>
+			</a>
+			<ThemeToggle />
 			<button
-				class="menu-btn"
+				class="btn btn-ghost btn-icon menu-btn"
 				aria-label="Open menu"
 				aria-expanded={menuOpen}
 				onclick={() => (menuOpen = true)}
 			>
-				<span></span><span></span><span></span>
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg
+				>
 			</button>
 		</div>
 	</div>
 </header>
 
 <div class="mobile-menu" class:open={menuOpen} inert={!menuOpen}>
-	<button class="close-btn" onclick={() => (menuOpen = false)}>CLOSE ✕</button>
+	<button
+		class="btn btn-ghost btn-icon close-btn"
+		aria-label="Close menu"
+		onclick={() => (menuOpen = false)}
+	>
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg
+		>
+	</button>
 	{#each navLinks as link (link.id)}
 		<a href="#{link.id}" onclick={() => (menuOpen = false)}>{link.label}</a>
 	{/each}
@@ -101,45 +139,43 @@
 </div>
 
 <style>
+	/* shadcn site header: sticky bar, border + blur once scrolled. */
 	.site-nav {
 		position: fixed;
 		top: 0;
 		left: 0;
 		right: 0;
 		z-index: 500;
-		padding-block: 16px;
-		background: rgba(241, 236, 224, 0);
+		background: transparent;
 		border-bottom: 1px solid transparent;
 		transition:
-			background 0.35s ease,
-			border-color 0.35s ease,
-			padding 0.35s ease;
+			background-color 0.2s ease,
+			border-color 0.2s ease;
 	}
 	.site-nav.scrolled {
-		background: rgba(241, 236, 224, 0.86);
-		backdrop-filter: blur(10px);
-		border-color: var(--color-line);
-		padding-block: 10px;
+		background: color-mix(in oklab, var(--background) 80%, transparent);
+		backdrop-filter: blur(12px);
+		border-color: var(--border);
 	}
 
 	.nav-inner {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 24px;
+		gap: 1.5rem;
+		height: 3.5rem;
 	}
 
 	.brand {
 		display: flex;
 		align-items: center;
-		gap: 10px;
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		letter-spacing: 0.08em;
+		gap: 0.5rem;
+		font-size: 0.875rem;
+		font-weight: 600;
 	}
 	.brand-mark {
-		width: 30px;
-		height: 30px;
+		width: 1.5rem;
+		height: 1.5rem;
 		flex: none;
 	}
 	.brand-mark svg {
@@ -147,109 +183,75 @@
 		height: 100%;
 		display: block;
 	}
-	.brand b {
-		font-weight: 600;
-	}
 
 	.primary-links {
 		display: flex;
 		align-items: center;
-		gap: clamp(18px, 2.4vw, 34px);
+		gap: 1.5rem;
+		margin-right: auto;
+		margin-left: 1rem;
 	}
 	.primary-links a {
-		font-family: var(--font-mono);
-		font-size: 0.74rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--color-ink-70);
-		position: relative;
-		padding-block: 4px;
+		font-size: 0.875rem;
+		font-weight: 500;
+		color: var(--muted-foreground);
+		transition: color 0.15s ease;
 	}
-	.primary-links a::after {
-		content: '';
-		position: absolute;
-		left: 0;
-		bottom: 0;
-		width: 0%;
-		height: 1px;
-		background: var(--color-accent);
-		transition: width 0.3s ease;
-	}
-	.primary-links a:hover::after,
-	.primary-links a.active::after {
-		width: 100%;
-	}
+	.primary-links a:hover,
 	.primary-links a.active {
-		color: var(--color-ink);
-	}
-
-	.primary-links a.resume-link {
-		color: var(--color-ink);
-	}
-	.primary-links a.resume-link span {
-		font-size: 0.9em;
-		opacity: 0.55;
+		color: var(--foreground);
 	}
 
 	.nav-right {
 		display: flex;
 		align-items: center;
-		gap: 22px;
+		gap: 0.5rem;
 	}
 
 	.menu-btn {
 		display: none;
-		flex-direction: column;
-		gap: 5px;
-		padding: 6px;
 	}
-	.menu-btn span {
-		width: 22px;
-		height: 2px;
-		background: var(--color-ink);
-		display: block;
+	.menu-btn svg,
+	.close-btn svg {
+		width: 1.25rem;
+		height: 1.25rem;
 	}
 
 	.mobile-menu {
 		position: fixed;
 		inset: 0;
-		background: var(--color-canvas);
+		background: var(--background);
 		z-index: 600;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		gap: 2px;
-		padding: 32px;
+		padding: 1.5rem;
 		overflow: hidden;
-		transform: translateY(-100%);
+		opacity: 0;
 		visibility: hidden;
 		transition:
-			transform 0.45s cubic-bezier(0.7, 0, 0.2, 1),
-			visibility 0s linear 0.45s;
+			opacity 0.2s ease,
+			visibility 0s linear 0.2s;
 	}
 	.mobile-menu.open {
-		transform: translateY(0);
+		opacity: 1;
 		visibility: visible;
 		transition:
-			transform 0.45s cubic-bezier(0.7, 0, 0.2, 1),
+			opacity 0.2s ease,
 			visibility 0s linear 0s;
 	}
 	.mobile-menu a {
-		font-family: var(--font-display);
-		font-weight: 700;
-		font-size: clamp(2.2rem, 11vw, 4.4rem);
-		line-height: 1.15;
-		text-transform: uppercase;
-		border-bottom: 1px solid var(--color-line);
-		padding-block: 0.15em;
+		font-size: 1.5rem;
+		line-height: 2rem;
+		font-weight: 600;
+		letter-spacing: -0.025em;
+		border-bottom: 1px solid var(--border);
+		padding-block: 0.875rem;
 	}
 	.mobile-menu .close-btn {
 		position: absolute;
-		top: 22px;
-		right: 22px;
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		letter-spacing: 0.1em;
+		top: 0.625rem;
+		right: 1rem;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -259,11 +261,12 @@
 	}
 
 	@media (max-width: 980px) {
-		.primary-links {
+		.primary-links,
+		.resume-link {
 			display: none;
 		}
 		.menu-btn {
-			display: flex;
+			display: inline-flex;
 		}
 	}
 </style>

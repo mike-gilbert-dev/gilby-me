@@ -1,39 +1,105 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:is(.dark *));
+
 /* ============================================================
-   Design tokens — from the gilby.me handoff package.
-   Exposed through @theme so Tailwind generates matching
-   utilities (bg-canvas, text-ink, border-line, font-display …)
-   while scoped component CSS can read them as CSS variables.
+   shadcn/ui default theme — "neutral" base colour, light mode.
+   Values match the stock `npx shadcn init` output so the site
+   reads as the default shadcn style. Exposed through @theme inline
+   so Tailwind generates matching utilities (bg-background,
+   text-muted-foreground, border-border …) and scoped component
+   CSS can read them as plain CSS variables.
    ============================================================ */
-@theme {
-	--color-canvas: #f1ece0;
-	--color-paper: #faf7ef;
-	--color-ink: #17150f;
-	--color-ink-70: rgba(23, 21, 15, 0.7);
-	--color-ink-45: rgba(23, 21, 15, 0.45);
-	--color-line: #dad2be;
-	--color-line-strong: #c7bc9f;
-	--color-accent: #de4222;
-	--color-accent-ink: #faf3ec;
-	--color-accent-soft: #f3d3c2;
-	--color-dark-canvas: #151310;
-	--color-dark-paper: #1d1a15;
-	--color-dark-ink: #f3eee2;
-	--color-dark-line: rgba(243, 238, 226, 0.14);
+:root {
+	--radius: 0.625rem;
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.145 0 0);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.145 0 0);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.145 0 0);
+	--primary: oklch(0.205 0 0);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.97 0 0);
+	--secondary-foreground: oklch(0.205 0 0);
+	--muted: oklch(0.97 0 0);
+	--muted-foreground: oklch(0.556 0 0);
+	--accent: oklch(0.97 0 0);
+	--accent-foreground: oklch(0.205 0 0);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.922 0 0);
+	--input: oklch(0.922 0 0);
+	--ring: oklch(0.708 0 0);
+	/* Brand orange from the previous gilby.me design. Used for the
+	   highlighted words in titles. */
+	--brand: #de4222;
+}
 
-	--font-display: 'Jost', 'Arial', sans-serif;
-	--font-sans: 'Work Sans', -apple-system, 'Segoe UI', sans-serif;
-	--font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+/* shadcn/ui default dark theme — neutral base colour. */
+.dark {
+	--background: oklch(0.145 0 0);
+	--foreground: oklch(0.985 0 0);
+	--card: oklch(0.205 0 0);
+	--card-foreground: oklch(0.985 0 0);
+	--popover: oklch(0.205 0 0);
+	--popover-foreground: oklch(0.985 0 0);
+	--primary: oklch(0.922 0 0);
+	--primary-foreground: oklch(0.205 0 0);
+	--secondary: oklch(0.269 0 0);
+	--secondary-foreground: oklch(0.985 0 0);
+	--muted: oklch(0.269 0 0);
+	--muted-foreground: oklch(0.708 0 0);
+	--accent: oklch(0.269 0 0);
+	--accent-foreground: oklch(0.985 0 0);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.556 0 0);
+	--brand: #de4222;
+}
 
-	/* The prototype's two shared easing curves. */
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-brand: var(--brand);
+
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+
+	--font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
 	--ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
-	--ease-out-pop: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @layer base {
+	* {
+		border-color: var(--border);
+	}
+
 	:root {
 		color-scheme: light;
+	}
+	:root.dark {
+		color-scheme: dark;
 	}
 
 	html {
@@ -46,14 +112,11 @@
 	}
 
 	body {
-		background: var(--color-canvas);
-		color: var(--color-ink);
+		background: var(--background);
+		color: var(--foreground);
 		font-family: var(--font-sans);
-		font-size: 16px;
-		line-height: 1.5;
 		-webkit-font-smoothing: antialiased;
 		overflow-x: hidden;
-		position: relative;
 	}
 
 	a {
@@ -84,66 +147,151 @@
 		cursor: pointer;
 	}
 
-	::selection {
-		background: var(--color-accent);
-		color: var(--color-accent-ink);
-	}
-
 	:focus-visible {
-		outline: 2px solid var(--color-accent);
-		outline-offset: 3px;
+		outline: none;
+		box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
 	}
 }
 
 @layer components {
-	/* Primary button. Shared by the hero CTA and the About resume link. */
+	/* ---- Button (shadcn `buttonVariants`) ---------------------- */
 	.btn {
 		display: inline-flex;
 		align-items: center;
-		gap: 10px;
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		padding: 0.95em 1.5em;
-		background: var(--color-ink);
-		color: var(--color-canvas);
-		border-radius: 2px;
+		justify-content: center;
+		gap: 0.5rem;
+		white-space: nowrap;
+		height: 2.25rem;
+		padding-inline: 1rem;
+		border-radius: var(--radius-md);
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 500;
+		background: var(--primary);
+		color: var(--primary-foreground);
+		box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 		width: fit-content;
 		transition:
-			transform 0.3s var(--ease-out-pop),
-			background 0.3s ease;
+			background-color 0.15s ease,
+			color 0.15s ease,
+			border-color 0.15s ease;
 	}
 	.btn:hover {
-		transform: translateY(-3px);
-		background: var(--color-accent);
+		background: color-mix(in oklab, var(--primary) 90%, transparent);
 	}
-	@media (prefers-reduced-motion: reduce) {
-		.btn {
-			transition: none;
+	.btn svg {
+		width: 1rem;
+		height: 1rem;
+		flex: none;
+	}
+
+	.btn-outline {
+		background: var(--background);
+		color: var(--foreground);
+		border: 1px solid var(--border);
+	}
+	.btn-outline:hover {
+		background: var(--accent);
+		color: var(--accent-foreground);
+	}
+
+	.btn-ghost {
+		background: transparent;
+		color: var(--foreground);
+		box-shadow: none;
+	}
+	.btn-ghost:hover {
+		background: var(--accent);
+		color: var(--accent-foreground);
+	}
+
+	.btn-sm {
+		height: 2rem;
+		padding-inline: 0.75rem;
+		gap: 0.375rem;
+	}
+	.btn-lg {
+		height: 2.5rem;
+		padding-inline: 1.5rem;
+	}
+	.btn-icon {
+		width: 2.25rem;
+		padding-inline: 0;
+	}
+
+	/* ---- Badge (shadcn `badgeVariants`) ------------------------ */
+	.badge {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.25rem;
+		width: fit-content;
+		white-space: nowrap;
+		border-radius: var(--radius-md);
+		border: 1px solid transparent;
+		padding: 0.125rem 0.5rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 500;
+		background: var(--primary);
+		color: var(--primary-foreground);
+	}
+	.badge-secondary {
+		background: var(--secondary);
+		color: var(--secondary-foreground);
+	}
+	.badge-outline {
+		background: transparent;
+		color: var(--foreground);
+		border-color: var(--border);
+	}
+
+	/* ---- Card (shadcn `Card`) ---------------------------------- */
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+		background: var(--card);
+		color: var(--card-foreground);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-xl);
+		padding: 1.5rem;
+		box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	}
+
+	/* Shared page gutter — matches the shadcn site's container. */
+	.wrap {
+		max-width: 1280px;
+		margin-inline: auto;
+		padding-inline: 1rem;
+	}
+	@media (min-width: 640px) {
+		.wrap {
+			padding-inline: 1.5rem;
+		}
+	}
+	@media (min-width: 1024px) {
+		.wrap {
+			padding-inline: 2rem;
 		}
 	}
 
-	/* Shared page gutter. */
-	.wrap {
-		max-width: 1320px;
-		margin-inline: auto;
-		padding-inline: clamp(20px, 4vw, 56px);
-	}
-
 	.section-pad {
-		padding-block: clamp(70px, 10vw, 130px);
+		padding-block: 4rem;
+	}
+	@media (min-width: 768px) {
+		.section-pad {
+			padding-block: 6rem;
+		}
 	}
 
-	/* Scroll reveal. The `in` class is applied by use:reveal.
-	   Declared globally because Svelte actions live outside any
-	   component's style scope. */
+	/* Scroll reveal. The `in` class is applied by use:reveal. */
 	.reveal {
 		opacity: 0;
-		transform: translateY(26px);
+		transform: translateY(16px);
 		transition:
-			opacity 0.8s var(--ease-out-soft),
-			transform 0.8s var(--ease-out-soft);
+			opacity 0.6s var(--ease-out-soft),
+			transform 0.6s var(--ease-out-soft);
 	}
 	.reveal.in {
 		opacity: 1;

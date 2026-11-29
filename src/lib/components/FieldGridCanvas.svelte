@@ -39,6 +39,8 @@
 
 		const draw = () => {
 			ctx.clearRect(0, 0, width, height);
+			// Read per frame so the dots follow a light/dark switch.
+			ctx.fillStyle = getComputedStyle(wrapEl).color;
 			for (let y = SPACING / 2; y < height; y += SPACING) {
 				for (let x = SPACING / 2; x < width; x += SPACING) {
 					const dx = x - mx;
@@ -51,8 +53,7 @@
 
 					ctx.beginPath();
 					ctx.arc(ox, oy, 1 + influence * 2.2, 0, Math.PI * 2);
-					ctx.fillStyle =
-						influence > 0.08 ? '#DE4222' : `rgba(243,238,226,${0.22 + influence * 0.3})`;
+					ctx.globalAlpha = influence > 0.08 ? 1 : 0.18 + influence * 0.3;
 					ctx.fill();
 				}
 			}
@@ -115,11 +116,12 @@
 	.canvas-wrap {
 		position: relative;
 		height: 130px;
-		border-radius: 4px;
+		border-radius: var(--radius-md);
 		overflow: hidden;
-		background: #0f0d0a;
-		margin-top: 16px;
-		border: 1px solid var(--color-dark-line);
+		background: var(--muted);
+		color: var(--foreground);
+		margin-top: 1rem;
+		border: 1px solid var(--border);
 	}
 	canvas {
 		width: 100%;

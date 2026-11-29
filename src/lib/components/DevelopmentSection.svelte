@@ -30,7 +30,7 @@
 	.dev-grid {
 		display: grid;
 		grid-template-columns: 1.55fr 1fr;
-		gap: clamp(20px, 2.4vw, 30px);
+		gap: 1.5rem;
 		align-items: stretch;
 	}
 

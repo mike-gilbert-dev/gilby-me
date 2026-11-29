@@ -32,8 +32,8 @@ import xandoLg from '$lib/assets/images/large/xando_lg_01.jpg';
 
 export const site = {
 	name: 'Mike Gilbert',
-	wordmark: 'GILBY.ME',
-	location: 'BALTIMORE, MD',
+	wordmark: 'gilby.me',
+	location: 'Baltimore, MD',
 	description:
 		'Mike Gilbert — designer, developer, and builder in Baltimore. Visual identity, digital products, and web experiments.'
 };

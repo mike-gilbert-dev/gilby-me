@@ -60,7 +60,7 @@
 	.gallery {
 		display: grid;
 		grid-template-columns: repeat(6, 1fr);
-		gap: 14px;
+		gap: 1rem;
 	}
 
 	@media (max-width: 980px) {

@@ -37,15 +37,26 @@
 			<Eyebrow>Designer + Developer + Builder</Eyebrow>
 		</div>
 
-		<h1 class="hero-name" bind:this={nameEl}>MIKE<br />GILBERT</h1>
+		<h1 class="hero-name" bind:this={nameEl}>Mike<br />Gilbert</h1>
 
 		<div class="hero-foot">
 			<p class="hero-desc reveal" use:reveal>
 				I design visual identities, build digital products, and experiment with ideas on the web.
 			</p>
 			<div class="hero-cta-row reveal" use:reveal>
-				<a href="#work" class="btn">Explore The Work →</a>
-				<a href="#labs" class="btn-ghost">or see labs <span class="chev">↓</span></a>
+				<a href="#work" class="btn btn-lg">
+					Explore the work
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg
+					>
+				</a>
+				<a href="#labs" class="btn btn-outline btn-lg">See labs</a>
 			</div>
 		</div>
 	</div>
@@ -54,91 +65,60 @@
 <style>
 	.hero {
 		position: relative;
-		padding-top: clamp(150px, 22vw, 210px);
-		padding-bottom: clamp(70px, 9vw, 110px);
+		padding-top: 8rem;
+		padding-bottom: 4rem;
 		overflow: hidden;
+	}
+	@media (min-width: 768px) {
+		.hero {
+			padding-top: 10rem;
+			padding-bottom: 6rem;
+		}
 	}
 
 	.hero-top {
-		position: relative;
-		z-index: 2;
 		display: flex;
-		justify-content: space-between;
-		align-items: flex-start;
-		gap: 20px;
-		margin-bottom: 18px;
+		margin-bottom: 1.25rem;
 	}
 
 	.hero-name {
-		position: relative;
-		z-index: 2;
-		font-family: var(--font-display);
-		font-weight: 900;
-		text-transform: uppercase;
-		line-height: 0.94;
-		font-size: clamp(3.1rem, 11.2vw, 9rem);
-		letter-spacing: -0.025em;
-		color: var(--color-ink);
+		font-weight: 700;
+		line-height: 1;
+		font-size: clamp(3rem, 9vw, 5.5rem);
+		letter-spacing: -0.04em;
 	}
 
 	.hero-foot {
-		position: relative;
-		z-index: 2;
 		display: grid;
 		grid-template-columns: 1.15fr 0.85fr;
-		gap: 40px;
-		margin-top: clamp(28px, 4vw, 46px);
+		gap: 2.5rem;
+		margin-top: 2rem;
 		align-items: end;
 	}
 
+	/* shadcn typography "lead". */
 	.hero-desc {
-		font-size: clamp(1.05rem, 1.6vw, 1.32rem);
-		color: var(--color-ink-70);
-		max-width: 34ch;
+		font-size: 1.25rem;
+		line-height: 1.75rem;
+		color: var(--muted-foreground);
+		max-width: 38ch;
 		text-wrap: balance;
 	}
 
 	.hero-cta-row {
 		display: flex;
 		align-items: center;
-		gap: 22px;
+		gap: 0.75rem;
 		flex-wrap: wrap;
-	}
-
-	.btn-ghost {
-		font-family: var(--font-mono);
-		font-size: 0.76rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--color-ink-70);
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-	}
-	.btn-ghost .chev {
-		animation: bob 1.6s ease-in-out infinite;
-	}
-
-	@keyframes bob {
-		0%,
-		100% {
-			transform: translateY(0);
-		}
-		50% {
-			transform: translateY(5px);
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.btn-ghost .chev {
-			animation: none;
-		}
 	}
 
 	@media (max-width: 640px) {
 		.hero-foot {
 			grid-template-columns: 1fr;
-			gap: 22px;
+			gap: 1.5rem;
+		}
+		.hero-desc {
+			font-size: 1.125rem;
 		}
 	}
 </style>

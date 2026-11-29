@@ -10,7 +10,6 @@
 		<div class="reveal" use:reveal>
 			<SectionHead
 				eyebrow="Section 03 — Labs"
-				tone="dark"
 				note="Experiments, tools, data, and games — the space between design and development, built for the fun of building."
 			>
 				{#snippet title()}
@@ -27,9 +26,21 @@
 			</div>
 		{:else}
 			<div class="labs-empty reveal" use:reveal>
-				<span class="rule"></span>
-				<span class="marker">Nothing published yet</span>
-				<h3>No Experiments<br />To Show Yet</h3>
+				<span class="empty-icon" aria-hidden="true">
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						><path
+							d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"
+						/><path d="M6.453 15h11.094" /><path d="M8.5 2h7" /></svg
+					>
+				</span>
+				<span class="badge badge-secondary">Nothing published yet</span>
+				<h3>No experiments to show yet</h3>
 				<p>
 					Nothing here is worth sharing at the moment. When an experiment is ready to stand on its
 					own, this is where it lands.
@@ -41,57 +52,64 @@
 
 <style>
 	.labs {
-		background: var(--color-dark-canvas);
-		color: var(--color-dark-ink);
+		/* Translucent so the dot grid shows through. */
+		background: color-mix(in oklab, var(--muted) 50%, transparent);
+		border-block: 1px solid var(--border);
 	}
 
 	/* Three equal cards, no offsets — reads as a clean grid. */
 	.labs-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		gap: 22px;
+		gap: 1.5rem;
 	}
 
-	/* Empty state. Dashed border so it reads as a placeholder rather than
-	   a card that failed to load. */
+	/* shadcn Empty: dashed border, centred icon, title and description. */
 	.labs-empty {
-		border: 1px dashed rgba(243, 238, 226, 0.22);
-		border-radius: 6px;
-		padding: clamp(44px, 7vw, 76px) clamp(24px, 4vw, 40px);
+		border: 1px dashed var(--border);
+		border-radius: var(--radius-lg);
+		background: var(--background);
+		padding: 3rem 1.5rem;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		text-align: center;
-		gap: 16px;
+		gap: 0.75rem;
+	}
+	@media (min-width: 768px) {
+		.labs-empty {
+			padding-block: 4rem;
+		}
 	}
 
-	.labs-empty .rule {
-		width: 26px;
-		height: 1px;
-		background: var(--color-accent);
+	.empty-icon {
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: var(--radius-lg);
+		background: var(--muted);
+		color: var(--foreground);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 0.25rem;
 	}
-
-	.labs-empty .marker {
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		letter-spacing: 0.18em;
-		text-transform: uppercase;
-		color: rgba(243, 238, 226, 0.42);
+	.empty-icon svg {
+		width: 1.25rem;
+		height: 1.25rem;
 	}
 
 	.labs-empty h3 {
-		font-family: var(--font-display);
-		font-weight: 800;
-		text-transform: uppercase;
-		font-size: clamp(1.5rem, 3.4vw, 2.3rem);
-		line-height: 1.02;
-		letter-spacing: -0.015em;
+		font-size: 1.125rem;
+		line-height: 1.75rem;
+		font-weight: 600;
+		letter-spacing: -0.025em;
 	}
 
 	.labs-empty p {
 		max-width: 46ch;
-		font-size: 0.98rem;
-		color: rgba(243, 238, 226, 0.6);
+		font-size: 0.875rem;
+		line-height: 1.5rem;
+		color: var(--muted-foreground);
 		text-wrap: balance;
 	}
 

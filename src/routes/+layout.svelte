@@ -2,8 +2,8 @@
 	import './layout.css';
 	import { asset } from '$app/paths';
 	import favicon from '$lib/assets/favicon.svg';
-	import Grain from '$lib/components/Grain.svelte';
 	import CustomCursor from '$lib/components/CustomCursor.svelte';
+	import DotGrid from '$lib/components/DotGrid.svelte';
 
 	let { children } = $props();
 </script>
@@ -15,7 +15,7 @@
 	<link rel="apple-touch-icon" href={asset('/apple-touch-icon.png')} />
 </svelte:head>
 
-<Grain />
+<DotGrid />
 <CustomCursor />
 
 {@render children()}

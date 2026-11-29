@@ -13,8 +13,8 @@
 
 <style>
 	svg {
-		width: 15px;
-		height: 15px;
-		fill: rgba(243, 238, 226, 0.85);
+		width: 1rem;
+		height: 1rem;
+		fill: currentColor;
 	}
 </style>
