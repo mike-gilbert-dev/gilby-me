@@ -236,6 +236,15 @@ export const labs: Lab[] = [
 		tags: ['Canvas 2D', 'Procedural', 'Game'],
 		cursor: 'Play',
 		slug: 'doubloon-cays'
+	},
+	{
+		num: '002',
+		title: 'Chord Lab',
+		description:
+			'Chord charts for any fretted instrument in any tuning. Pick a chord and inversion, and every playable voicing is worked out from the notes on your strings.',
+		tags: ['Svelte 5', 'Music theory', 'Web Audio'],
+		cursor: 'Play',
+		slug: 'chord-lab'
 	}
 ];
 

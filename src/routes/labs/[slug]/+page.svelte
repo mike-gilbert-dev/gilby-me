@@ -3,6 +3,7 @@
 	import { site } from '$lib/data/site';
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 	import DoubloonCays from '$lib/components/labs/DoubloonCays.svelte';
+	import ChordLab from '$lib/components/labs/ChordLab.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -44,6 +45,8 @@
 
 	{#if lab.slug === 'doubloon-cays'}
 		<DoubloonCays />
+	{:else if lab.slug === 'chord-lab'}
+		<ChordLab />
 	{/if}
 </main>
 
