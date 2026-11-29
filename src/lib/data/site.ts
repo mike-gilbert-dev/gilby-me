@@ -218,14 +218,26 @@ export type Lab = {
 	cursor: string;
 	/** LAB/003 renders the live canvas instead of a tag row. */
 	canvas?: boolean;
+	/** Labs with their own playable page live at /labs/[slug]. */
+	slug?: string;
 };
 
 /**
- * Empty on purpose — nothing is ready to show yet, so the Labs section
- * renders its empty-state note instead. Add an entry here and the card
- * grid comes back on its own; no component changes needed.
+ * Add an entry here and it shows up in the Labs grid. Give it a `slug` to
+ * get its own page at /labs/[slug]. With no entries, the section shows its
+ * empty-state note instead.
  */
-export const labs: Lab[] = [];
+export const labs: Lab[] = [
+	{
+		num: '001',
+		title: 'Doubloon Cays',
+		description:
+			'A tiny isometric treasure hunt. Every seed builds a new Caribbean island chain: sail it, read the bottles, dig up five chests.',
+		tags: ['Canvas 2D', 'Procedural', 'Game'],
+		cursor: 'Play',
+		slug: 'doubloon-cays'
+	}
+];
 
 export const skills = [
 	{
